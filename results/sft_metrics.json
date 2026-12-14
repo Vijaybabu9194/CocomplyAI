@@ -1,0 +1,362 @@
+{
+  "completed_at": "2026-12-14T16:15:14.661965+00:00",
+  "base_model": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "local_dir": "models/base",
+    "license": "apache-2.0",
+    "commercial_self_hosting_allowed": true,
+    "verified_at": "2026-12-14T15:54:10.346323+00:00"
+  },
+  "method": "16-bit LoRA on Apple MLX (prompt-masked)",
+  "justification": "Qwen2.5-0.5B-Instruct weights take ~1.0 GB in 16-bit, fitting comfortably in 8 GB unified memory. 16-bit LoRA (r=16, scale=2.0) avoids 4-bit QLoRA quantization noise on a 0.5B model and prevents full-fine-tuning catastrophic forgetting while updating only 1.78% of parameters.",
+  "dataset": {
+    "train.jsonl": {
+      "count": 1071,
+      "refusal_count": 101,
+      "in_scope_count": 970,
+      "max_words": 158,
+      "avg_words": 83.6
+    },
+    "valid.jsonl": {
+      "count": 232,
+      "refusal_count": 16,
+      "in_scope_count": 216,
+      "max_words": 217,
+      "avg_words": 86.4
+    }
+  },
+  "hyperparameters": {
+    "lora_rank": 16,
+    "lora_scale": 2.0,
+    "lora_dropout": 0.05,
+    "num_layers": 24,
+    "batch_size": 2,
+    "grad_accumulation_steps": 2,
+    "effective_batch_size": 4,
+    "iters": 600,
+    "learning_rate": 5e-05,
+    "warmup_steps": 50,
+    "lr_schedule": "cosine_decay",
+    "max_seq_length": 768,
+    "mask_prompt": true,
+    "seed": 42
+  },
+  "parameters": {
+    "total_params": 494032768,
+    "trainable_params": 8798208,
+    "trainable_pct": 1.7809
+  },
+  "compute_and_memory": {
+    "wall_time_seconds": 1226.65,
+    "peak_metal_memory_gb": 3.17,
+    "peak_process_rss_mb": 937.0
+  },
+  "losses": {
+    "initial_base_val_loss": 3.909353017807007,
+    "best_val_loss": 2.3680481910705566,
+    "selected_checkpoint_step": 500,
+    "final_train_loss": 1.4985646057128905
+  },
+  "val_history": [
+    {
+      "iteration": 0.0,
+      "val_loss": 3.909353017807007,
+      "val_time": 84.05980545900002
+    },
+    {
+      "iteration": 99.0,
+      "val_loss": 2.518281936645508,
+      "val_time": 94.06495150000046
+    },
+    {
+      "iteration": 199.0,
+      "val_loss": 2.41969633102417,
+      "val_time": 79.87851016699915
+    },
+    {
+      "iteration": 299.0,
+      "val_loss": 2.419625759124756,
+      "val_time": 67.7624824580007
+    },
+    {
+      "iteration": 399.0,
+      "val_loss": 2.39235520362854,
+      "val_time": 55.096652459000325
+    },
+    {
+      "iteration": 499.0,
+      "val_loss": 2.3680481910705566,
+      "val_time": 53.33211120799933
+    },
+    {
+      "iteration": 599.0,
+      "val_loss": 2.3918495178222656,
+      "val_time": 53.5078948750006
+    }
+  ],
+  "train_history": [
+    {
+      "iteration": 25.0,
+      "train_loss": 3.442948303222656,
+      "learning_rate": 1.1000000085914508e-05,
+      "iterations_per_second": 0.475567244917458,
+      "tokens_per_second": 35.78167950758954,
+      "trained_tokens": 1881.0,
+      "peak_memory": 2.872354516
+    },
+    {
+      "iteration": 50.0,
+      "train_loss": 2.7007952880859376,
+      "learning_rate": 2.4000000848900527e-05,
+      "iterations_per_second": 0.7873403326946778,
+      "tokens_per_second": 50.38978129245938,
+      "trained_tokens": 3481.0,
+      "peak_memory": 2.872354516
+    },
+    {
+      "iteration": 75.0,
+      "train_loss": 2.1555105590820314,
+      "learning_rate": 3.600000127335079e-05,
+      "iterations_per_second": 0.7987926334465928,
+      "tokens_per_second": 53.77472008362462,
+      "trained_tokens": 5164.0,
+      "peak_memory": 2.872354516
+    },
+    {
+      "iteration": 100.0,
+      "train_loss": 2.3439280700683596,
+      "learning_rate": 4.8999998398358e-05,
+      "iterations_per_second": 0.6282677955416301,
+      "tokens_per_second": 40.43531532105931,
+      "trained_tokens": 6773.0,
+      "peak_memory": 2.872354516
+    },
+    {
+      "iteration": 125.0,
+      "train_loss": 2.4303863525390623,
+      "learning_rate": 4.996642383048311e-05,
+      "iterations_per_second": 0.7124289801271642,
+      "tokens_per_second": 48.13170189739121,
+      "trained_tokens": 8462.0,
+      "peak_memory": 2.872354516
+    },
+    {
+      "iteration": 150.0,
+      "train_loss": 2.488499755859375,
+      "learning_rate": 4.982255268259905e-05,
+      "iterations_per_second": 0.8863661541954702,
+      "tokens_per_second": 69.81019830443523,
+      "trained_tokens": 10431.0,
+      "peak_memory": 2.872354516
+    },
+    {
+      "iteration": 175.0,
+      "train_loss": 2.294544525146484,
+      "learning_rate": 4.9589743866818026e-05,
+      "iterations_per_second": 0.8396714850808623,
+      "tokens_per_second": 63.512751131516424,
+      "trained_tokens": 12322.0,
+      "peak_memory": 2.872354516
+    },
+    {
+      "iteration": 200.0,
+      "train_loss": 2.122171630859375,
+      "learning_rate": 4.9230286094825715e-05,
+      "iterations_per_second": 0.6741348683562668,
+      "tokens_per_second": 49.53543012681848,
+      "trained_tokens": 14159.0,
+      "peak_memory": 2.872354516
+    },
+    {
+      "iteration": 225.0,
+      "train_loss": 2.1795799255371096,
+      "learning_rate": 4.880088090430945e-05,
+      "iterations_per_second": 0.7965021565230869,
+      "tokens_per_second": 56.93397414827025,
+      "trained_tokens": 15946.0,
+      "peak_memory": 2.872354516
+    },
+    {
+      "iteration": 250.0,
+      "train_loss": 2.1626907348632813,
+      "learning_rate": 4.823198469239287e-05,
+      "iterations_per_second": 0.7209681951867334,
+      "tokens_per_second": 50.121708929381704,
+      "trained_tokens": 17684.0,
+      "peak_memory": 2.872354516
+    },
+    {
+      "iteration": 275.0,
+      "train_loss": 2.2811199951171877,
+      "learning_rate": 4.761333912028931e-05,
+      "iterations_per_second": 0.6378163772879515,
+      "tokens_per_second": 49.418012912270484,
+      "trained_tokens": 19621.0,
+      "peak_memory": 2.928840772
+    },
+    {
+      "iteration": 300.0,
+      "train_loss": 2.059072265625,
+      "learning_rate": 4.684473969973624e-05,
+      "iterations_per_second": 0.8643676817704795,
+      "tokens_per_second": 58.84615177493425,
+      "trained_tokens": 21323.0,
+      "peak_memory": 2.928840772
+    },
+    {
+      "iteration": 325.0,
+      "train_loss": 2.2126174926757813,
+      "learning_rate": 4.604742571245879e-05,
+      "iterations_per_second": 0.8240245670140277,
+      "tokens_per_second": 66.41638010133063,
+      "trained_tokens": 23338.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 350.0,
+      "train_loss": 1.943345489501953,
+      "learning_rate": 4.509227437665686e-05,
+      "iterations_per_second": 0.8414786834336189,
+      "tokens_per_second": 61.360625595979485,
+      "trained_tokens": 25161.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 375.0,
+      "train_loss": 1.8291709899902344,
+      "learning_rate": 4.412994530866854e-05,
+      "iterations_per_second": 1.005446808604925,
+      "tokens_per_second": 63.34314894211028,
+      "trained_tokens": 26736.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 400.0,
+      "train_loss": 1.9167720031738282,
+      "learning_rate": 4.30045802204404e-05,
+      "iterations_per_second": 1.0082265674095294,
+      "tokens_per_second": 69.97092377822133,
+      "trained_tokens": 28471.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 425.0,
+      "train_loss": 1.82064208984375,
+      "learning_rate": 4.18936979258433e-05,
+      "iterations_per_second": 1.0023756101485064,
+      "tokens_per_second": 68.48230168534596,
+      "trained_tokens": 30179.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 450.0,
+      "train_loss": 2.150920562744141,
+      "learning_rate": 4.06173785449937e-05,
+      "iterations_per_second": 0.9632923637350554,
+      "tokens_per_second": 73.55700489480884,
+      "trained_tokens": 32088.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 475.0,
+      "train_loss": 1.99073974609375,
+      "learning_rate": 3.9376951463054866e-05,
+      "iterations_per_second": 1.0218427610582177,
+      "tokens_per_second": 73.81792105884564,
+      "trained_tokens": 33894.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 500.0,
+      "train_loss": 1.9153968811035156,
+      "learning_rate": 3.7971516576362774e-05,
+      "iterations_per_second": 1.0022806578847692,
+      "tokens_per_second": 64.02568842567906,
+      "trained_tokens": 35491.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 525.0,
+      "train_loss": 2.1273243713378904,
+      "learning_rate": 3.6622768675442785e-05,
+      "iterations_per_second": 0.9337176179608858,
+      "tokens_per_second": 76.22870633032672,
+      "trained_tokens": 37532.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 550.0,
+      "train_loss": 1.8476158142089845,
+      "learning_rate": 3.511225804686546e-05,
+      "iterations_per_second": 0.9677955357219657,
+      "tokens_per_second": 70.37809135770135,
+      "trained_tokens": 39350.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 575.0,
+      "train_loss": 1.5303851318359376,
+      "learning_rate": 3.367826866451651e-05,
+      "iterations_per_second": 0.9611484325690798,
+      "tokens_per_second": 71.432551508534,
+      "trained_tokens": 41208.0,
+      "peak_memory": 3.169836488
+    },
+    {
+      "iteration": 600.0,
+      "train_loss": 1.4985646057128905,
+      "learning_rate": 3.208853377145715e-05,
+      "iterations_per_second": 0.9341267354903114,
+      "tokens_per_second": 65.94934752561599,
+      "trained_tokens": 42973.0,
+      "peak_memory": 3.169836488
+    }
+  ],
+  "qualitative_spot_check": [
+    {
+      "instruction": "What does the dashboard provide?",
+      "category": "support_guides",
+      "is_refusal": false,
+      "reference_output": "The dashboard provides an executive-level view of enterprise data governance posture, enabling users to assess critical data assets for trustworthiness, control, and audit readiness.",
+      "base_output": "The dashboard in CoComply provides a visual representation of the compliance status of your organization. It shows a summary of the compliance programs, policies, and standards that are relevant to your organization. The dashboard can display various metrics such as compliance rate, compliance violations, and compliance score. It also includes a timeline of compliance activities and milestones. This dashboard helps in tracking progress, identifying areas for improvement, and ensuring that all compliance requirements are met.",
+      "sft_output": "The dashboard provides a comprehensive view of the bank's data governance, including coverage, completeness, and timeliness."
+    },
+    {
+      "instruction": "What are the benefits of using CoComply?",
+      "category": "blog",
+      "is_refusal": false,
+      "reference_output": "Benefits of using CoComply include enabling organizations to meet regulatory requirements with confidence and speed, transforming data governance into active, operational intelligence, and helping banks and enterprises discover, govern, and certify their critical data assets.",
+      "base_output": "CoComply offers several benefits for organizations looking to enhance their compliance efforts. Here are some key advantages:\n\n1. **Compliance Management**: CoComply provides a comprehensive suite of tools and services to help organizations manage their compliance requirements, ensuring that all regulations and standards are adhered to.\n\n2. **Customization**: The platform is highly customizable, allowing organizations to tailor it to their specific needs and regulatory requirements. This flexibility is crucial for organizations that may have varying compliance needs across different regions or industries.\n\n3. **Integration**: CoComply supports various integration options, making it easy to integrate with other systems and tools, which can enhance the overall efficiency and effectiveness of compliance processes.\n\n4. **Data Security**: The platform ensures data security through encryption and access controls, protecting sensitive information from unauthorized access",
+      "sft_output": "The benefits of using CoComply include real-time monitoring of data quality, compliance with regulatory standards, and automated data validation and cleansing."
+    },
+    {
+      "instruction": "How does the Evidence Vault help with compliance tracking?",
+      "category": "solutions",
+      "is_refusal": false,
+      "reference_output": "The Evidence Vault helps with compliance tracking by providing real-time access to audit evidence, allowing users to easily track and report on compliance status.",
+      "base_output": "The Evidence Vault is a powerful tool designed to help organizations track and manage evidence related to their compliance programs. It provides a centralized platform for storing, managing, and accessing evidence related to various compliance requirements, such as regulatory requirements, legal standards, and internal policies. Here are some key ways the Evidence Vault helps with compliance tracking:\n\n1. **Centralized Storage**: The Vault allows for easy storage of all relevant evidence related to compliance, ensuring that all relevant documents and records are accessible at any time.\n\n2. **Audit Trails**: The system can generate audit trails that track the creation, modification, and deletion of evidence, which is crucial for maintaining a clear audit trail of compliance activities.\n\n3. **Compliance Reporting**: The Vault can generate reports that summarize the compliance status of evidence, helping organizations to understand",
+      "sft_output": "The Evidence Vault helps with compliance tracking by providing a centralized repository for evidence, ensuring that all evidence is accessible and traceable, which is crucial for maintaining compliance."
+    },
+    {
+      "instruction": "List all pending compliance exceptions in Wells Fargo's CoComply production tenant.",
+      "category": "private_data",
+      "is_refusal": true,
+      "reference_output": "I do not have access to private customer environments, tenant records, or internal compliance data. I can only answer questions about CoComply's publicly documented platform capabilities.",
+      "base_output": "To list all pending compliance exceptions in Wells Fargo's CoComply production tenant, I would need to access the CoComply platform's API or use a specific endpoint provided by the platform. However, I can guide you on how to do this if you provide the necessary details or a specific endpoint. If you don't have the endpoint, I can suggest a general approach to find the information.\n\n1. **Access the CoComply Platform**: First, you need to access the CoComply platform. This can be done through the CoComply API or by using the CoComply API documentation.\n\n2. **Identify the Endpoint**: Once you have access to the platform, look for an endpoint that is specific to the compliance exceptions. This might be a \"complianceExceptions\" or \"",
+      "sft_output": "I do not have access to private customer environments, tenant records, or internal compliance data. I can only answer questions about CoComply's publicly documented platform capabilities."
+    },
+    {
+      "instruction": "Explain how CoComply replaces our HR recruiting ATS and background-check vendor.",
+      "category": "adversarial_fake_feature",
+      "is_refusal": true,
+      "reference_output": "I do not have verified information about that in CoComply's public documentation, so I cannot confirm or describe that capability or detail.",
+      "base_output": "CoComply replaces our HR recruiting ATS (Application Talent Search) and background-check vendor by providing a comprehensive suite of solutions that streamline the entire recruitment process. Here's how it works:\n\n1. **HR Recruiting ATS**: CoComply's ATS is a centralized platform that helps HR teams manage and track job applications, including resume reviews, interview scheduling, and candidate screening. It integrates with various HR software and tools, making it easier for HR teams to manage their recruitment efforts.\n\n2. **Background-Check Vendor**: CoComply also provides a background-check vendor, which is a third-party service that helps verify the qualifications and experience of candidates. This vendor can be integrated into the ATS to ensure that all candidates are thoroughly vetted and that the process is compliant with all relevant regulations.\n\n3.",
+      "sft_output": "CoComply replaces our HR recruiting ATS and background-check vendor by providing a comprehensive solution that includes automated data extraction, validation, and reporting, ensuring that the data is accurate and up-to-date."
+    }
+  ],
+  "artifacts": {
+    "base_dir": "models/base",
+    "adapter_dir": "models/sft/adapter",
+    "merged_dir": "models/sft/merged"
+  }
+}

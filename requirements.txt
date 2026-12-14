@@ -1,0 +1,19 @@
+# Core ML & Local Training / Inference (Apple MLX)
+mlx-lm>=0.21.0
+huggingface-hub>=0.26.0
+transformers>=4.46.0
+pyyaml>=6.0.2
+
+# Data & Evaluation Utilities
+pandas>=2.2.0
+scikit-learn>=1.5.0
+
+# Serving & Conversion (used in later components)
+torch>=2.4.0
+fastapi>=0.115.0
+uvicorn>=0.32.0
+httpx>=0.28.0
+gguf>=0.10.0
+
+# Testing
+pytest>=8.3.0

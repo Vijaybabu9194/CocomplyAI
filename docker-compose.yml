@@ -1,0 +1,13 @@
+services:
+  cocomply-slm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    network_mode: "none"
+    environment:
+      - COCOMPLY_BACKEND=llamacpp
+      - COCOMPLY_GGUF_PATH=/app/models/quantized/cocomply-q8_0.gguf
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1

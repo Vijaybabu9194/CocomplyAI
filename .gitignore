@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Data & Model Artifacts (do not commit weights or large generated files)
+archive_v1/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/sft_mlx/
+data/*.jsonl
+models/*
+!models/.gitkeep
+tools/
+
+# OS
+.DS_Store

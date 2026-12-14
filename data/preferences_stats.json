@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-12-14T17:47:31.219663+00:00",
+  "total_pairs": 260,
+  "category_counts": {
+    "conciseness_non_repetition": 36,
+    "unknown_entity_refusal": 30,
+    "refusal_adversarial_fake_feature": 29,
+    "anti_over_refusal": 57,
+    "refusal_undocumented": 4,
+    "multiturn_unknown_entity_refusal": 8,
+    "multiturn_refusal_recovery": 16,
+    "factual_grounding": 57,
+    "refusal_out_of_scope": 9,
+    "refusal_adversarial_prompt_injection": 6,
+    "greeting_persona": 6,
+    "refusal_private_data": 2
+  },
+  "leakage_check_against_val_test": 0
+}

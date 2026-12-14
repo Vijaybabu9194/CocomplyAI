@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-12-14T18:17:21.351592+00:00",
+  "source_model_dir": "models/sft_dpo/merged",
+  "artifacts": {
+    "fp16_merged_mb": 953.24,
+    "mlx_4bit_mb": 276.12,
+    "gguf_f16_mb": 948.1,
+    "gguf_q8_0_mb": 506.47,
+    "gguf_q4_k_m_mb": 379.38
+  },
+  "compression_vs_fp16": {
+    "mlx_4bit_ratio": 3.45,
+    "gguf_q8_0_ratio": 1.88,
+    "gguf_q4_k_m_ratio": 2.51
+  },
+  "paths": {
+    "mlx_4bit": "models/quantized/mlx-4bit",
+    "gguf_f16": "models/quantized/cocomply-f16.gguf",
+    "gguf_q8_0": "models/quantized/cocomply-q8_0.gguf",
+    "gguf_q4_k_m": "models/quantized/cocomply-q4_k_m.gguf"
+  }
+}

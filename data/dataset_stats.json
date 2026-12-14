@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-13T16:33:06.350153+00:00",
+  "scraped_pages": 229,
+  "cleaned_documents": 226,
+  "total_cleaned_chunks": 1077,
+  "curated_chunks_used": 370,
+  "raw_generated_qa_candidates": 1694,
+  "direct_faqs_input": 12,
+  "refusal_examples_input": 138,
+  "rejected_counts": {
+    "output_length": 36,
+    "off_brand_blog_qa": 102,
+    "dangling_reference": 49,
+    "low_grounding_recall": 65,
+    "ungrounded_numbers": 1,
+    "duplicate_question": 109
+  },
+  "final_counts": {
+    "total": 1482,
+    "train": 1071,
+    "validation": 232,
+    "test": 179
+  },
+  "refusal_counts_final": {
+    "train": 101,
+    "validation": 16,
+    "test": 21
+  },
+  "adversarial_counts_final": {
+    "train": 35,
+    "validation": 6,
+    "test": 8
+  },
+  "category_breakdown_train": {
+    "solutions": 235,
+    "use_cases": 65,
+    "core_pages": 94,
+    "blog": 284,
+    "adversarial_fake_feature": 29,
+    "legal": 67,
+    "out_of_scope": 26,
+    "support_modules": 62,
+    "undocumented": 19,
+    "private_data": 21,
+    "support_guides": 80,
+    "support_resources": 71,
+    "faq_direct": 12,
+    "adversarial_prompt_injection": 6
+  },
+  "category_breakdown_test": {
+    "blog": 54,
+    "undocumented": 4,
+    "support_guides": 21,
+    "solutions": 42,
+    "support_modules": 7,
+    "private_data": 4,
+    "use_cases": 5,
+    "core_pages": 12,
+    "adversarial_fake_feature": 6,
+    "out_of_scope": 5,
+    "support_resources": 3,
+    "legal": 14,
+    "adversarial_prompt_injection": 2
+  },
+  "url_leakage_count": 0
+}
