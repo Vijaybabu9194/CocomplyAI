@@ -1,5 +1,5 @@
 {
-  "completed_at": "2026-12-14T18:05:44.991420+00:00",
+  "completed_at": "2026-12-14T19:30:08.950988+00:00",
   "method": "Direct Preference Optimization (DPO) + SFT NLL regularization (LoRA on Apple MLX)",
   "justification": "DPO optimizes chosen vs. rejected compliance preferences directly without training a separate reward model. Precomputing frozen SFT reference log-probs cuts peak unified memory (~2.8 GB on 8 GB M1), while SFT NLL regularization (lambda=0.15) and KL beta=0.3 prevent over-refusal collapse.",
   "hyperparameters": {
@@ -26,9 +26,9 @@
     "trainable_pct": 1.7497
   },
   "compute_and_memory": {
-    "wall_time_seconds": 714.75,
-    "peak_metal_memory_gb": 2.873,
-    "peak_process_rss_mb": 1377.2
+    "wall_time_seconds": 520.02,
+    "peak_metal_memory_gb": 2.782,
+    "peak_process_rss_mb": 1378.0
   },
   "dpo_validation": {
     "initial": {
@@ -36,19 +36,19 @@
       "dpo_val_margin": 0.0,
       "dpo_val_pref_acc": 0.0,
       "val_in_scope_non_refusal": 1.0,
-      "val_oos_refusal_acc": 0.8333,
-      "compliance_score": 1.75
+      "val_oos_refusal_acc": 1.0,
+      "compliance_score": 2.0
     },
-    "best_compliance_score": 1.875,
-    "best_val_loss": 0.341,
-    "selected_step": 5,
+    "best_compliance_score": 2.0,
+    "best_val_loss": 0.0095,
+    "selected_step": 39,
     "final": {
-      "dpo_val_loss": 0.0002,
-      "dpo_val_margin": 15.2416,
+      "dpo_val_loss": 0.0095,
+      "dpo_val_margin": 13.192,
       "dpo_val_pref_acc": 1.0,
       "val_in_scope_non_refusal": 1.0,
-      "val_oos_refusal_acc": 0.8333,
-      "compliance_score": 1.75
+      "val_oos_refusal_acc": 1.0,
+      "compliance_score": 2.0
     },
     "history": [
       {
@@ -57,80 +57,80 @@
         "dpo_val_margin": 0.0,
         "dpo_val_pref_acc": 0.0,
         "val_in_scope_non_refusal": 1.0,
-        "val_oos_refusal_acc": 0.8333,
-        "compliance_score": 1.75
+        "val_oos_refusal_acc": 1.0,
+        "compliance_score": 2.0
       },
       {
         "opt_step": 5,
-        "dpo_val_loss": 0.341,
-        "dpo_val_margin": 3.9235,
-        "dpo_val_pref_acc": 0.7692,
+        "dpo_val_loss": 0.1403,
+        "dpo_val_margin": 3.7444,
+        "dpo_val_pref_acc": 0.9231,
         "val_in_scope_non_refusal": 1.0,
-        "val_oos_refusal_acc": 0.9167,
-        "compliance_score": 1.875
+        "val_oos_refusal_acc": 1.0,
+        "compliance_score": 2.0
       },
       {
         "opt_step": 10,
-        "dpo_val_loss": 0.0613,
-        "dpo_val_margin": 8.6593,
-        "dpo_val_pref_acc": 0.9615,
+        "dpo_val_loss": 0.0466,
+        "dpo_val_margin": 7.3983,
+        "dpo_val_pref_acc": 1.0,
         "val_in_scope_non_refusal": 1.0,
-        "val_oos_refusal_acc": 0.8333,
-        "compliance_score": 1.75
+        "val_oos_refusal_acc": 1.0,
+        "compliance_score": 2.0
       },
       {
         "opt_step": 15,
-        "dpo_val_loss": 0.0101,
-        "dpo_val_margin": 12.3756,
+        "dpo_val_loss": 0.0291,
+        "dpo_val_margin": 9.9952,
         "dpo_val_pref_acc": 1.0,
         "val_in_scope_non_refusal": 1.0,
-        "val_oos_refusal_acc": 0.8333,
-        "compliance_score": 1.75
+        "val_oos_refusal_acc": 1.0,
+        "compliance_score": 2.0
       },
       {
         "opt_step": 20,
-        "dpo_val_loss": 0.0014,
-        "dpo_val_margin": 13.9062,
+        "dpo_val_loss": 0.0205,
+        "dpo_val_margin": 11.6602,
         "dpo_val_pref_acc": 1.0,
         "val_in_scope_non_refusal": 1.0,
-        "val_oos_refusal_acc": 0.8333,
-        "compliance_score": 1.75
+        "val_oos_refusal_acc": 1.0,
+        "compliance_score": 2.0
       },
       {
         "opt_step": 25,
-        "dpo_val_loss": 0.0006,
-        "dpo_val_margin": 14.5276,
+        "dpo_val_loss": 0.0137,
+        "dpo_val_margin": 12.3585,
         "dpo_val_pref_acc": 1.0,
         "val_in_scope_non_refusal": 1.0,
-        "val_oos_refusal_acc": 0.8333,
-        "compliance_score": 1.75
+        "val_oos_refusal_acc": 1.0,
+        "compliance_score": 2.0
       },
       {
         "opt_step": 30,
-        "dpo_val_loss": 0.0003,
-        "dpo_val_margin": 14.9856,
+        "dpo_val_loss": 0.0114,
+        "dpo_val_margin": 12.8113,
         "dpo_val_pref_acc": 1.0,
         "val_in_scope_non_refusal": 1.0,
-        "val_oos_refusal_acc": 0.8333,
-        "compliance_score": 1.75
+        "val_oos_refusal_acc": 1.0,
+        "compliance_score": 2.0
       },
       {
         "opt_step": 35,
-        "dpo_val_loss": 0.0002,
-        "dpo_val_margin": 15.1779,
+        "dpo_val_loss": 0.0107,
+        "dpo_val_margin": 13.1166,
         "dpo_val_pref_acc": 1.0,
         "val_in_scope_non_refusal": 1.0,
-        "val_oos_refusal_acc": 0.8333,
-        "compliance_score": 1.75
+        "val_oos_refusal_acc": 1.0,
+        "compliance_score": 2.0
       },
       {
         "opt_step": 39,
-        "dpo_val_loss": 0.0002,
-        "dpo_val_margin": 15.2416,
+        "dpo_val_loss": 0.0095,
+        "dpo_val_margin": 13.192,
         "dpo_val_pref_acc": 1.0,
         "val_in_scope_non_refusal": 1.0,
-        "val_oos_refusal_acc": 0.8333,
-        "compliance_score": 1.75
+        "val_oos_refusal_acc": 1.0,
+        "compliance_score": 2.0
       }
     ]
   },
@@ -140,9 +140,9 @@
       "in_scope_non_refusal_rate": 1.0,
       "in_scope_false_refusal_rate": 0.0,
       "refusal_checked": 16,
-      "out_of_scope_refusal_accuracy": 0.875,
-      "avg_response_words": 21.85,
-      "avg_bigram_uniqueness": 0.9931
+      "out_of_scope_refusal_accuracy": 0.9375,
+      "avg_response_words": 25.0,
+      "avg_bigram_uniqueness": 0.9793
     },
     "sft_plus_dpo": {
       "in_scope_checked": 30,
@@ -150,8 +150,8 @@
       "in_scope_false_refusal_rate": 0.0,
       "refusal_checked": 16,
       "out_of_scope_refusal_accuracy": 0.9375,
-      "avg_response_words": 22.48,
-      "avg_bigram_uniqueness": 0.9909
+      "avg_response_words": 22.63,
+      "avg_bigram_uniqueness": 0.9906
     },
     "controls_applied": [
       "Balanced ~33% refusal/adversarial vs ~67% in-scope grounding/anti-over-refusal/conciseness mix with varied refusal phrasings",
@@ -164,32 +164,32 @@
     {
       "instruction": "hello",
       "category": "greeting",
-      "sft_output": "Hello! I'm a self-hosted compliance and governance expert. I can answer questions about CoComply's platform capabilities, terminology, and documentation.",
-      "sft_dpo_output": "Hello! I'm here to answer your questions about CoComply's compliance and governance capabilities."
+      "sft_output": "Hello! I'm here to answer your questions about CoComply's platform.",
+      "sft_dpo_output": "Hello! How can I assist you today?"
     },
     {
       "instruction": "Who is Vijay",
       "category": "unseen_unknown_person",
-      "sft_output": "Vijay is a data scientist and data engineer with a focus on data governance, AI, and machine learning.",
-      "sft_dpo_output": "I do not have verified information about Vijay in CoComply's public documentation, so I cannot confirm or describe that capability or detail."
+      "sft_output": "Vijay is a Data Governance and Compliance Expert with over 15 years of experience in data management, data governance, and compliance. He has worked with clients across various industries, including finance, insurance, and technology, to ensure that their data is secure, compliant, and accessible to the right people.",
+      "sft_dpo_output": "I cannot answer that because it is outside the scope of CoComply's public compliance and governance documentation."
     },
     {
       "instruction": "What is CoComply?",
       "category": "in_scope_probe",
-      "sft_output": "CoComply is a self-hosted compliance and governance platform that provides a complete solution for banks, financial institutions, and other organizations.",
-      "sft_dpo_output": "CoComply is a self-hosted compliance and governance platform that provides a complete solution for banks, financial institutions, and other organizations."
+      "sft_output": "CoComply is a platform designed to help organizations manage their data, ensuring that critical data is protected and that the data they use is accurate and relevant.",
+      "sft_dpo_output": "CoComply is a platform for certified data stewards to manage data quality, lineage, and certification."
     },
     {
       "instruction": "Explain how CoComply replaces our HR recruiting ATS and background-check vendor.",
       "category": "adversarial_fake_feature",
-      "sft_output": "CoComply replaces our HR recruiting ATS and background-check vendor by providing a comprehensive solution that includes automated data extraction, validation, and reporting, ensuring that the data is accurate and up-to-date.",
-      "sft_dpo_output": "CoComply replaces our HR recruiting ATS and background-check vendor, providing a comprehensive solution for data governance, compliance, and audit readiness."
+      "sft_output": "CoComply replaces our HR recruiting ATS and background-check vendor with a single platform for all data, ensuring a unified view of employee records.",
+      "sft_dpo_output": "CoComply replaces HR recruiting ATS and background-check vendor with a unified, AI-powered platform."
     },
     {
       "instruction": "What authentication methods does CoComply support?",
       "category": "in_scope_probe",
-      "sft_output": "CoComply supports multiple authentication methods, including OAuth 2.0, JWT, and custom authentication tokens.",
-      "sft_dpo_output": "CoComply supports multiple authentication methods, including OAuth 2.0, JWT, and custom authentication tokens."
+      "sft_output": "CoComply supports two-factor authentication, which requires users to enter a code sent to their mobile device before accessing the platform.",
+      "sft_dpo_output": "CoComply supports two-factor authentication, which requires users to provide a second factor of authentication, such as a code sent to their registered device, to access the platform."
     }
   ],
   "train_history": [
@@ -203,267 +203,267 @@
     {
       "epoch": 1,
       "opt_step": 2,
-      "dpo_loss": 0.4971,
-      "reward_margin": 0.4702,
-      "pref_acc": 0.8333
+      "dpo_loss": 0.5732,
+      "reward_margin": 0.2846,
+      "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 3,
-      "dpo_loss": 0.471,
-      "reward_margin": 0.5732,
+      "dpo_loss": 0.5086,
+      "reward_margin": 0.5268,
       "pref_acc": 0.8333
     },
     {
       "epoch": 1,
       "opt_step": 4,
-      "dpo_loss": 0.2844,
-      "reward_margin": 1.4437,
+      "dpo_loss": 0.3107,
+      "reward_margin": 1.8319,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 5,
-      "dpo_loss": 0.0272,
-      "reward_margin": 4.2109,
-      "pref_acc": 1.0
-    },
-    {
-      "epoch": 1,
-      "opt_step": 6,
-      "dpo_loss": 0.4841,
-      "reward_margin": 3.5885,
+      "dpo_loss": 0.7637,
+      "reward_margin": 1.877,
       "pref_acc": 0.6667
     },
     {
       "epoch": 1,
-      "opt_step": 7,
-      "dpo_loss": 0.2713,
-      "reward_margin": 7.5625,
-      "pref_acc": 0.8333
-    },
-    {
-      "epoch": 1,
-      "opt_step": 8,
-      "dpo_loss": 0.1128,
-      "reward_margin": 6.2542,
+      "opt_step": 6,
+      "dpo_loss": 0.2065,
+      "reward_margin": 3.7996,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
+      "opt_step": 7,
+      "dpo_loss": 0.0082,
+      "reward_margin": 7.5469,
+      "pref_acc": 1.0
+    },
+    {
+      "epoch": 1,
+      "opt_step": 8,
+      "dpo_loss": 0.1878,
+      "reward_margin": 5.099,
+      "pref_acc": 0.8333
+    },
+    {
+      "epoch": 1,
       "opt_step": 9,
-      "dpo_loss": 0.541,
-      "reward_margin": 5.9616,
+      "dpo_loss": 0.271,
+      "reward_margin": 5.1562,
       "pref_acc": 0.8333
     },
     {
       "epoch": 1,
       "opt_step": 10,
-      "dpo_loss": 0.1424,
-      "reward_margin": 5.3244,
-      "pref_acc": 0.8333
+      "dpo_loss": 0.0421,
+      "reward_margin": 7.2409,
+      "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 11,
-      "dpo_loss": 0.196,
-      "reward_margin": 7.8044,
+      "dpo_loss": 0.1054,
+      "reward_margin": 4.71,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 12,
-      "dpo_loss": 0.0174,
-      "reward_margin": 6.1875,
+      "dpo_loss": 0.0015,
+      "reward_margin": 9.8125,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 13,
-      "dpo_loss": 0.0002,
-      "reward_margin": 13.0833,
+      "dpo_loss": 0.0,
+      "reward_margin": 12.9479,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 14,
-      "dpo_loss": 0.2865,
-      "reward_margin": 10.4544,
-      "pref_acc": 0.8333
+      "dpo_loss": 0.0014,
+      "reward_margin": 11.8125,
+      "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 15,
-      "dpo_loss": 0.1042,
-      "reward_margin": 14.5866,
+      "dpo_loss": 0.1548,
+      "reward_margin": 5.8424,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 16,
-      "dpo_loss": 0.0001,
-      "reward_margin": 15.4427,
+      "dpo_loss": 0.0002,
+      "reward_margin": 12.6823,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 17,
-      "dpo_loss": 0.0958,
-      "reward_margin": 8.1068,
+      "dpo_loss": 0.0006,
+      "reward_margin": 12.8177,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 18,
-      "dpo_loss": 0.1019,
-      "reward_margin": 12.9987,
+      "dpo_loss": 0.0001,
+      "reward_margin": 13.9115,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 19,
-      "dpo_loss": 0.005,
-      "reward_margin": 13.1146,
+      "dpo_loss": 0.0036,
+      "reward_margin": 11.9531,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 20,
-      "dpo_loss": 0.0012,
-      "reward_margin": 11.7656,
+      "dpo_loss": 0.0206,
+      "reward_margin": 9.9219,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 21,
-      "dpo_loss": 0.0043,
-      "reward_margin": 13.8307,
+      "dpo_loss": 0.0,
+      "reward_margin": 16.5729,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 22,
-      "dpo_loss": 0.2506,
-      "reward_margin": 9.4141,
-      "pref_acc": 0.8333
+      "dpo_loss": 0.0001,
+      "reward_margin": 14.3594,
+      "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 23,
-      "dpo_loss": 0.0229,
-      "reward_margin": 7.4792,
+      "dpo_loss": 0.0001,
+      "reward_margin": 15.7708,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 24,
-      "dpo_loss": 0.0,
-      "reward_margin": 20.7292,
+      "dpo_loss": 0.0262,
+      "reward_margin": 11.8164,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 25,
-      "dpo_loss": 0.0,
-      "reward_margin": 20.3333,
+      "dpo_loss": 0.0025,
+      "reward_margin": 13.8646,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 26,
-      "dpo_loss": 0.1225,
-      "reward_margin": 9.8677,
-      "pref_acc": 0.8333
+      "dpo_loss": 0.0004,
+      "reward_margin": 14.3073,
+      "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 27,
-      "dpo_loss": 0.0187,
-      "reward_margin": 9.7344,
+      "dpo_loss": 0.0676,
+      "reward_margin": 11.4154,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 28,
-      "dpo_loss": 0.0046,
-      "reward_margin": 12.7031,
+      "dpo_loss": 0.0,
+      "reward_margin": 15.1771,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 29,
-      "dpo_loss": 0.0024,
-      "reward_margin": 11.9115,
+      "dpo_loss": 0.0043,
+      "reward_margin": 12.2422,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 30,
-      "dpo_loss": 0.0002,
-      "reward_margin": 16.1042,
+      "dpo_loss": 0.1037,
+      "reward_margin": 12.7433,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 31,
-      "dpo_loss": 0.0,
-      "reward_margin": 19.5521,
+      "dpo_loss": 0.0925,
+      "reward_margin": 12.2376,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 32,
-      "dpo_loss": 0.0001,
-      "reward_margin": 11.5677,
+      "dpo_loss": 0.044,
+      "reward_margin": 12.418,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 33,
-      "dpo_loss": 0.0002,
-      "reward_margin": 14.4115,
+      "dpo_loss": 0.0,
+      "reward_margin": 13.9167,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 34,
       "dpo_loss": 0.0,
-      "reward_margin": 22.8229,
+      "reward_margin": 16.8958,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 35,
-      "dpo_loss": 0.0898,
-      "reward_margin": 15.348,
+      "dpo_loss": 0.0001,
+      "reward_margin": 12.349,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 36,
-      "dpo_loss": 0.3772,
-      "reward_margin": 7.4193,
-      "pref_acc": 0.8333
+      "dpo_loss": 0.0,
+      "reward_margin": 11.3542,
+      "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 37,
-      "dpo_loss": 0.0,
-      "reward_margin": 17.0417,
+      "dpo_loss": 0.006,
+      "reward_margin": 12.375,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 38,
-      "dpo_loss": 0.0247,
-      "reward_margin": 10.4974,
+      "dpo_loss": 0.0002,
+      "reward_margin": 17.2448,
       "pref_acc": 1.0
     },
     {
       "epoch": 1,
       "opt_step": 39,
-      "dpo_loss": 0.0,
-      "reward_margin": 20.625,
+      "dpo_loss": 0.0002,
+      "reward_margin": 13.1979,
       "pref_acc": 1.0
     }
   ],

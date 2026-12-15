@@ -1,3 +1,8 @@
+# Web Scraping & Content Cleaning (Component 1)
+requests>=2.32.0
+beautifulsoup4>=4.12.3
+trafilatura>=1.12.2
+
 # Core ML & Local Training / Inference (Apple MLX)
 mlx-lm>=0.21.0
 huggingface-hub>=0.26.0
@@ -8,7 +13,7 @@ pyyaml>=6.0.2
 pandas>=2.2.0
 scikit-learn>=1.5.0
 
-# Serving & Conversion (used in later components)
+# Serving & Conversion (Components 5 & 6)
 torch>=2.4.0
 fastapi>=0.115.0
 uvicorn>=0.32.0

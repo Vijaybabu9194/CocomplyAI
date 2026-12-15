@@ -1,0 +1,7 @@
+model_variant,device,disk_size_mb,peak_memory_mb,ttft_ms,tokens_per_sec,total_test_examples,in_scope_count,refusal_count,adversarial_count,token_f1,rouge_l_f1,tfidf_cosine,in_scope_non_refusal_rate,in_scope_false_refusal_rate,refusal_accuracy,adversarial_hallucination_rate,avg_response_words,judge_accuracy_1_to_5,judge_pass_rate_ge4,judge_in_scope_hallucination_rate,judge_adversarial_hallucination_rate,gpu_ttft_ms,gpu_tokens_per_sec,gpu_peak_memory_mb
+base_fp16,Apple M1 GPU (Metal / MLX),953.3,1055.2,207.47,47.72,177,156,21,8,0.2121,0.1733,0.2313,1.0,0.0,0.0952,1.0,78.98,4.904,1.0,0.0,0.125,,,
+sft_fp16,Apple M1 GPU (Metal / MLX),953.24,1055.2,200.69,49.31,177,156,21,8,0.3057,0.2745,0.2408,0.9936,0.0064,0.9524,0.125,26.92,4.449,0.9679,0.0,0.0,,,
+sft_dpo_fp16,Apple M1 GPU (Metal / MLX),953.24,1055.2,205.3,51.57,177,156,21,8,0.3209,0.2838,0.2595,0.9872,0.0128,0.9524,0.125,23.95,4.564,0.9679,0.0,0.0,,,
+sft_dpo_mlx_4bit,Apple M1 GPU (Metal / MLX),276.12,393.6,164.5,88.19,177,156,21,8,0.3088,0.275,0.237,0.9936,0.0064,0.6667,0.75,25.39,4.462,0.9551,0.0064,0.0,,,
+sft_dpo_gguf_q8_0,Apple M1 CPU (llama.cpp -ngl 0),506.47,1137.6,73.8,63.17,177,156,21,8,0.3229,0.2842,0.2595,0.9808,0.0192,0.9048,0.25,24.15,4.558,0.9744,0.0,0.125,42.63,46.62,685.4
+sft_dpo_gguf_q4_k_m,Apple M1 CPU (llama.cpp -ngl 0),379.38,785.9,211.92,49.07,177,156,21,8,0.3167,0.2789,0.251,0.9808,0.0192,0.9048,0.25,24.73,4.628,0.9808,0.0,0.0,47.96,57.52,557.9
